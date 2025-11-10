@@ -1,0 +1,14 @@
+# Terminal 1 - Database
+docker-compose up -d database
+
+# Terminal 2 - Backend
+cd backend
+python -m venv venv
+venv\Scripts\activate  # Windows
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 3 - Frontend
+cd frontend
+npm install
+npm run dev
